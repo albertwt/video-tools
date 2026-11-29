@@ -4,7 +4,7 @@ Pick SEGS from transcribe.py word timings, but put each cut inside a real pause:
 (word timings can be off by 0.1-0.4s). Re-transcribe the output to confirm every join still reads cleanly."""
 import subprocess, sys
 SEGS = [  # (start, end, silence after), Grizzlies take 3
-    (0.00, 6.20, 0.25),   # Two weeks ago ... at one point.
+    (0.00, 5.13, 0.25),   # Two weeks ago ... got four straight. ("at one point" cut)
     (8.22, 10.66, 0.22),  # Thought the Wizards ... clearly they're not,
     (11.82, 14.15, 0.25), # Cleveland, typically regular season juggernaut.
     (15.40, 16.06, 0.04), # And overall, I

@@ -1,3 +1,3 @@
 {"y": 0.74, "size": 66, "max_words": 4, "max_chars": 22, "box_opacity": 240,
- "fixes": {"talked": "talk"},
+ "fixes": {"talked": "talk", "I saw them": "I still have them", "Saw them": "I still have them", "four and three": "4-3"},
  "keep_together": ["talk me out of it."]}

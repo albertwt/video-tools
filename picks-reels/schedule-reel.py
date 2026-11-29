@@ -13,7 +13,7 @@ import sys, math, subprocess, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
-W, H, FPS, DUR = 1080, 1920, 30, 18.4
+W, H, FPS, DUR = 1080, 1920, 30, 17.35
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".claude", "skills", "talking-head-captions",
                     "assets", "fonts", "Montserrat-VariableFont_wght.ttf")
 AUDIO = sys.argv[2]  # cut voiceover, or 'none' for a silent render
@@ -58,12 +58,12 @@ FULL2 = cam(460, 1060, 1790)
 WIDE = cam(460, 1110, 1530)
 KEYS = [  # (time, camera) synced to vo_cut.m4a
     (0.0, FULL), (2.9, FULL2),
-    (3.2, WIDE), (5.85, cam(460, 1110, 1480)),                          # "4-3 ... four straight"
-    (6.25, cam(460, 840, 960)), (8.9, cam(460, 846, 920)),              # "I thought the Wizards ... not"
-    (9.25, cam(748, 840, 960)), (11.3, cam(748, 846, 920)),             # "Cleveland ... juggernaut"
-    (11.7, cam(460, 1240, 1500)), (13.85, cam(460, 1320, 1500)),        # "...losing Cam Boozer": December
-    (14.3, cam(748, 1270, 960)), (15.8, cam(748, 1276, 920)),           # "I saw them losing to the Lakers"
-    (16.4, FULL), (DUR, FULL),                                          # "talk me out of it" + hold
+    (3.2, WIDE), (5.15, cam(460, 1110, 1480)),                          # "4-3, got four straight"
+    (5.55, cam(460, 840, 960)), (7.83, cam(460, 846, 920)),              # "I thought the Wizards ... not"
+    (8.18, cam(748, 840, 960)), (10.23, cam(748, 846, 920)),             # "Cleveland ... juggernaut"
+    (10.63, cam(460, 1240, 1500)), (12.78, cam(460, 1320, 1500)),        # "...losing Cam Boozer": December
+    (13.23, cam(748, 1270, 960)), (14.73, cam(748, 1276, 920)),         # "I still have them losing to the Lakers"
+    (15.33, FULL), (DUR, FULL),                                          # "talk me out of it" + hold
 ]
 def ease(u): return u * u * (3 - 2 * u)
 def camera(t):
@@ -100,15 +100,15 @@ def badge(ok, px=600):
 BADGE = {True: badge(True), False: badge(False)}
 BSIZE = 70  # in screenshot pixels; badges sit INSIDE their game box (on a corner they read as the box above)
 BADGES = [  # pops in game order on "four straight", then the misses on their own lines
-    ((262, 1022), True, 4.45),   # GSW
-    ((550, 1022), True, 4.65),   # MIN 21
-    ((839, 1022), True, 4.85),   # CHA
-    ((262, 1237), True, 5.05),  # LAC
-    ((550, 1237), False, 5.45), # MIN 27: the streak ends
-    ((492, 905), False, 8.5),   # WAS (bottom middle: the hand-drawn slash fills the top right), on "they're not"
-    ((839, 807), False, 10.6),  # CLE, on "juggernaut"
+    ((262, 1022), True, 4.4),    # GSW
+    ((550, 1022), True, 4.55),   # MIN 21
+    ((839, 1022), True, 4.7),    # CHA
+    ((262, 1237), True, 4.85),  # LAC
+    ((550, 1237), False, 5.05), # MIN 27: the streak ends
+    ((492, 905), False, 7.45),   # WAS (bottom middle: the hand-drawn slash fills the top right), on "they're not"
+    ((839, 807), False, 9.53),  # CLE, on "juggernaut"
 ]
-RING = ((615, 1192, 882, 1385), 14.9, 16.5)  # LAL box: pulsing yellow outline
+RING = ((615, 1192, 882, 1385), 13.83, 15.43)  # LAL box: pulsing yellow outline
 RING = ((615, 1192, 882, 1385), 11.4, 15.3)  # LAL box: pulsing yellow outline
 RING = ((615, 1192, 882, 1385), 13.7, 16.5)  # LAL box: pulsing yellow outline
 def pop_scale(t, t0):  # ease-out-back: 0 -> ~1.1 -> 1 over 0.3s
@@ -169,8 +169,8 @@ def L(s):
 
 CARDS = [  # (start, end, image); word captions (caption.py) cover the voiceover from 3.0s
     (0.0, 3.0, card([L("{2 weeks ago,} I predicted"), L("every Grizzlies game")], size=74)),
-    (6.0, 11.4, card([L("every miss ="), L("me doubting them 😭")], size=76)),
-    (16.55, DUR + 1, card([L("{4-3} so far"), L("Lakers today: W or L? 👇")], size=76)),
+    (5.2, 10.33, card([L("every miss ="), L("me doubting them 😭")], size=76)),
+    (15.48, DUR + 1, card([L("{4-3} so far"), L("Lakers today: W or L? 👇")], size=76)),
 ]
 
 def frame(t):
