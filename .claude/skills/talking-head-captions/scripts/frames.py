@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Look at a vertical video before placing captions.
 
-  python3 inspect.py sheet <video> <out.jpg> [t1 t2 ...]
+  python3 frames.py sheet <video> <out.jpg> [t1 t2 ...]
       Frames at the given times (default: every 1s) with a 10%-height grid, so you can read
       where the face, on-screen overlays and the hook sit as fractions of the frame height.
 
-  python3 inspect.py window <video> <x> <y> <w> <h> [--bright 200 | --dark 40]
+  python3 frames.py window <video> <x> <y> <w> <h> [--bright 200 | --dark 40]
       When is an overlay on screen? Averages a small region per frame and prints the time
       range where it is brighter (white card) or darker (black card) than the threshold.
       Coordinates are in output pixels (1080x1920).

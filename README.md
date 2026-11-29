@@ -18,6 +18,16 @@ Claude will pick this repo and load the skill in here each time I need "talking-
   free local Whisper. Avoids the face, on-screen overlays and the TikTok/IG UI.
   Say: "caption this video" and attach the clip.
 
+## Picks reels (one screenshot + voiceover)
+`picks-reels/` holds the scripts behind the Grizzlies 4-3 picks video (`briefs/grizzlies-picks-4-3.md`):
+- `vo-cut.py <raw.m4a> <out.m4a>`: keep chosen voiceover segments, shorten the pauses between them
+- `schedule-reel.py <screenshot.jpg> <voiceover.m4a|none> <out.mp4>`: zooms/pans over the screenshot, ✅/❌ badges,
+  recolors W picks green, text cards. Add `--frames 1,5,9` to write stills instead of a video.
+- `captions-config.json`: config for the caption skill's `caption.py`, run on the output for word captions.
+
+Order: transcribe the raw take (`transcribe.py`) → `vo-cut.py` → transcribe the cut → `schedule-reel.py` → `caption.py`.
+Box coordinates, camera moves and timings are hard-coded for that screenshot and take (CONFIG sections in the script).
+
 ## Game clips (reference scripts, not a skill yet)
 `game-clips/` holds the ffmpeg + Python scripts behind two finished reels:
 - `big-miss.py`: punch-in, captions, half-speed replay with a freeze on the miss, comment CTA
@@ -48,6 +58,8 @@ edit rules and a DON'T list.
 **Voiceover-driven edits**
 - Transcribe the voiceover first; its word timings decide every cut.
 - Long pauses: cut each to ~0.2s (keep ~0.5s before the payoff line). 42s became 26s with every word kept.
+- Script length: ~55-65 words for 20-25s. A 110-word take runs ~40s.
+- Cut only inside a real pause, found from the audio level: Whisper word times can be off by 0.1-0.4s.
 - **Removing a phrase can blur the join** ("price suggests it is" was heard as "such as it is"). Leave a short
   breath at the cut and re-check that spot with Whisper before rendering.
 - Slow a close-up slightly (0.8x on 60fps footage looks smooth) rather than repeating footage to fill a line.
@@ -59,8 +71,14 @@ edit rules and a DON'T list.
   (~0.15-0.30 of the height), on screen for 2.5-3s.
 - Keep a CTA on one line (`keep_together`); overlong captions shrink to fit.
 
+**Captions over screenshots**
+- A busy screenshot (dark cards, white text) needs a near-solid caption box (`box_opacity` ~240).
+- Zoom a low-res screenshot (~900px wide) to ~2x at most; draw text and badges at full resolution.
+
 **Content**
-- Check numbers and prices before they go on screen; a wrong stat takes over the comments.
+- Check numbers, prices, results and player/team facts before they go on screen; a wrong stat takes over the comments.
+- Sports picks: say the real date the picks were made. An unplayed game in the screenshot is the proof.
+- Write the voiceover around one pattern ("every miss = me doubting them"), not a list of every game.
 - Honest > hype: no fake reactions, no effects that undercut what you're saying.
 
 ## Setup

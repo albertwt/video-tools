@@ -9,6 +9,7 @@ Read the README below first: its **Lessons learned** apply to every video.
 | "new video, use the <X> brief as a template, here's my brief" | Read `briefs/<X>.md` for its structure and its "How it actually went" notes, then follow the user's brief. Before editing, push back on gaps: voiceover too short for the target length, missing footage for a beat, a DON'T the recording breaks. |
 | "new video" with no brief | Ask for one, pointing to `briefs/_TEMPLATE.md`. Don't guess the concept. |
 | a game clip, no voiceover | Start from the closest script in `game-clips/`. |
+| a picks/predictions update from a screenshot | Start from `picks-reels/` and `briefs/grizzlies-picks-4-3.md`. Check every result online first. |
 
 ## Getting files in
 - **Attached in chat:** use them directly.
