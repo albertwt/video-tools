@@ -74,6 +74,7 @@ edit rules and a DON'T list.
 **Captions over screenshots**
 - A busy screenshot (dark cards, white text) needs a near-solid caption box (`box_opacity` ~240).
 - Zoom a low-res screenshot (~900px wide) to ~2x at most; draw text and badges at full resolution.
+- Put ✅/❌ badges INSIDE the game box. On a box's corner they sit on the row line and read as the box above.
 
 **Content**
 - Check numbers, prices, results and player/team facts before they go on screen; a wrong stat takes over the comments.

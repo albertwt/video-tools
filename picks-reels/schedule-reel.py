@@ -98,15 +98,15 @@ def badge(ok, px=600):
             for p in (a, b2): d.ellipse([p[0] - lw / 2, p[1] - lw / 2, p[0] + lw / 2, p[1] + lw / 2], fill=WHITE)
     return im.resize((px, px), Image.LANCZOS)
 BADGE = {True: badge(True), False: badge(False)}
-BSIZE = 78  # in screenshot pixels
+BSIZE = 70  # in screenshot pixels; badges sit INSIDE their game box (on a corner they read as the box above)
 BADGES = [  # pops in game order on "four straight", then the misses on their own lines
-    ((292, 988), True, 4.45),   # GSW
-    ((580, 988), True, 4.65),   # MIN 21
-    ((868, 988), True, 4.85),   # CHA
-    ((292, 1203), True, 5.05),  # LAC
-    ((580, 1203), False, 5.45), # MIN 27: the streak ends
-    ((566, 770), False, 8.5),   # WAS, on "they're not"
-    ((868, 772), False, 10.6),  # CLE, on "juggernaut"
+    ((262, 1022), True, 4.45),   # GSW
+    ((550, 1022), True, 4.65),   # MIN 21
+    ((839, 1022), True, 4.85),   # CHA
+    ((262, 1237), True, 5.05),  # LAC
+    ((550, 1237), False, 5.45), # MIN 27: the streak ends
+    ((492, 905), False, 8.5),   # WAS (bottom middle: the hand-drawn slash fills the top right), on "they're not"
+    ((839, 807), False, 10.6),  # CLE, on "juggernaut"
 ]
 RING = ((615, 1192, 882, 1385), 14.9, 16.5)  # LAL box: pulsing yellow outline
 RING = ((615, 1192, 882, 1385), 11.4, 15.3)  # LAL box: pulsing yellow outline
