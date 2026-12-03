@@ -28,15 +28,13 @@ def center(t, y, size, c, wt=800):
     f = font(size, wt); b = d.textbbox((0, 0), t, font=f); d.text(((W - (b[2] - b[0])) / 2 - b[0], y), t, font=f, fill=c)
 center("FINAL RANKING", H * 0.17, 96, YEL)
 rows = [("1", "Nneka Ogwumike"), ("2", "Ariel Atkins"), ("3", "Georgia Amoore"),
-        ("–", "Katie Lou Samuelson"), ("–", "Jacy Sheldon"), ("LAST", "Nika Mühl")]
+        ("4", "Katie Lou Samuelson"), ("5", "Jacy Sheldon"), ("6", "Nika Mühl")]
 y = H * 0.27
 for k, name in rows:
-    if k == "–" and name == "Katie Lou Samuelson":
-        center("doesn't matter tier", y + 10, 40, (200, 200, 200), 600); y += 70
-    if k == "LAST": y += 30
-    fk, fn = font(70), font(70, 700)
-    d.text((150, y), k, font=fk, fill=YEL); d.text((150 + (230 if k == "LAST" else 110), y), name, font=fn, fill=WHITE)
-    y += 100
+    # size 62 keeps the longest name left of x~890, clear of TikTok's like/comment buttons (right ~12%)
+    fk, fn = font(62), font(62, 700)
+    d.text((120, y), k, font=fk, fill=YEL); d.text((120 + 90, y), name, font=fn, fill=WHITE)
+    y += 112
 center("Who's your #1?", H * 0.715, 64, WHITE)
 bg.save(f"{WORK}/endcard.png")
 fps = "60"
