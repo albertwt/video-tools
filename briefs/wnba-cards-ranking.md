@@ -25,7 +25,7 @@ My honest reaction to each card, then my ranking. Casual WNBA fans; the comments
 | Nika Mühl | "Heard this girl on social media. 0.1 points per game and you got a card." | Front, then the card back with the stats |
 | Ariel Atkins | "I bet on this girl before, she gets buckets." | Card held up |
 | Ranking | "One, two, probably three even though she's a rookie, she's last, it doesn't matter" | Captions become labels: #1 Nneka, #2 Atkins, #3 Amoore, Last: Mühl, The rest: doesn't matter |
-| End card | (silent, 3.5s) | Blurred last frame: FINAL RANKING 1-3, "doesn't matter" tier, LAST, "Who's your #1?" |
+| End card | (silent, 3.5s) | Blurred last frame: FINAL RANKING numbered 1-6, "Who's your #1?" |
 
 Description used: "Free cards I got at the Wings vs Liberty game, ranked 🏀 Who's your #1?" (same question as the end card).
 
@@ -58,5 +58,7 @@ Description used: "Free cards I got at the Wings vs Liberty game, ranked 🏀 Wh
   sync (each segment starts together), but caption times have to come from the real segment lengths, not the planned ones.
 - **No room for a high hook:** the face filled 0.05-0.45 of the frame, so the hook went over the chest (~0.53).
   Captions sat at y 0.76, under the cards and over the hands.
+- **End card: number every item.** The first version had 1-3, a "doesn't matter" tier and LAST; the user changed it
+  to a plain 1-6, which reads cleaner. Keep the longest name clear of TikTok's right-side buttons (text ends by x~890 of 1080).
 - **Pace:** kept at 1x. Speeding the whole video up to 1.3x was considered: at 1.3x the speech sounds rushed and the card
   handling looks frantic. If a faster cut is wanted, drop a weak beat or try 1.1-1.15x.
