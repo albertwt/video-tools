@@ -33,6 +33,17 @@ worked (`briefs/`) and lessons learned (below). Start a Claude Code session on t
 Order: transcribe the raw take (`transcribe.py`) → `vo-cut.py` → transcribe the cut → `schedule-reel.py` → `caption.py`.
 Box coordinates, camera moves and timings are hard-coded for that screenshot and take (CONFIG sections in the script).
 
+## Talking-head edits (an unscripted take, cut tight)
+`talking-head-edits/` holds the scripts behind the WNBA cards ranking video (`briefs/wnba-cards-ranking.md`):
+- `cut.py <raw.mov> <cut.mp4>`: keeps the chosen segments, alternates a 1.0x/1.08x punch-in at each cut, can put
+  other footage under a line of audio. Writes `<cut>.segments.json` (real segment starts, for caption timing).
+- `words.py <cut.segments.json> <words.json> <config.json>`: caption phrases timed from the cut points, plus the
+  config for the caption skill's `caption.py`.
+- `finish.py <captioned.mp4> <final.mp4> <work-folder>`: hook text (0-3s) and a final-ranking end card.
+
+Order: `transcribe.py` on the raw take → pick segments in `cut.py` → `cut.py` → `words.py` → `caption.py` → `finish.py`.
+Segment times, caption phrases, hook and ranking are hard-coded for that take.
+
 ## Game clips (reference scripts, not a skill yet)
 `game-clips/` holds the ffmpeg + Python scripts behind two finished reels:
 - `big-miss.py`: punch-in, captions, half-speed replay with a freeze on the miss, comment CTA
