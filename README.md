@@ -1,7 +1,10 @@
 # video-tools
-creating social media content captions via claude 
+Making and editing short vertical basketball videos (TikTok / IG Reels) with Claude: captioned talking-head
+takes, product comparisons, picks/predictions reels from a screenshot, and edited game clips.
 
-Claude will pick this repo and load the skill in here each time I need "talking-head-captions"
+What's here: a caption skill, reusable editing scripts (`picks-reels/`, `game-clips/`), briefs from videos that
+worked (`briefs/`) and lessons learned (below). Start a Claude Code session on this repo and Claude reads
+`CLAUDE.md` and this README, and loads the skill.
 
 ## Starting a new video (next session)
 1. Start a session on this repo (the "Test" environment installs Whisper automatically).
