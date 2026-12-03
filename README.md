@@ -24,6 +24,8 @@ Claude will pick this repo and load the skill in here each time I need "talking-
 - `schedule-reel.py <screenshot.jpg> <voiceover.m4a|none> <out.mp4>`: zooms/pans over the screenshot, ✅/❌ badges,
   recolors W picks green, text cards. Add `--frames 1,5,9` to write stills instead of a video.
 - `captions-config.json`: config for the caption skill's `caption.py`, run on the output for word captions.
+- `cover.py <screenshot.jpg> <cover.jpg> [--title "line 1|line 2"] [--score 4-3]`: cover image (full schedule +
+  title + record) and a `_grid` preview of the 3:4 profile-grid crop. IG takes the image; TikTok only takes a video frame.
 
 Order: transcribe the raw take (`transcribe.py`) → `vo-cut.py` → transcribe the cut → `schedule-reel.py` → `caption.py`.
 Box coordinates, camera moves and timings are hard-coded for that screenshot and take (CONFIG sections in the script).
