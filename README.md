@@ -33,6 +33,17 @@ worked (`briefs/`) and lessons learned (below). Start a Claude Code session on t
 Order: transcribe the raw take (`transcribe.py`) → `vo-cut.py` → transcribe the cut → `schedule-reel.py` → `caption.py`.
 Box coordinates, camera moves and timings are hard-coded for that screenshot and take (CONFIG sections in the script).
 
+## Talking-head edits (an unscripted take, cut tight)
+`talking-head-edits/` holds the scripts behind the WNBA cards ranking video (`briefs/wnba-cards-ranking.md`):
+- `cut.py <raw.mov> <cut.mp4>`: keeps the chosen segments, alternates a 1.0x/1.08x punch-in at each cut, can put
+  other footage under a line of audio. Writes `<cut>.segments.json` (real segment starts, for caption timing).
+- `words.py <cut.segments.json> <words.json> <config.json>`: caption phrases timed from the cut points, plus the
+  config for the caption skill's `caption.py`.
+- `finish.py <captioned.mp4> <final.mp4> <work-folder>`: hook text (0-3s) and a final-ranking end card.
+
+Order: `transcribe.py` on the raw take → pick segments in `cut.py` → `cut.py` → `words.py` → `caption.py` → `finish.py`.
+Segment times, caption phrases, hook and ranking are hard-coded for that take.
+
 ## Game clips (reference scripts, not a skill yet)
 `game-clips/` holds the ffmpeg + Python scripts behind two finished reels:
 - `big-miss.py`: punch-in, captions, half-speed replay with a freeze on the miss, comment CTA
@@ -50,12 +61,13 @@ and Claude drafts them). No voiceover needed.
 ## Briefs
 `briefs/` holds video briefs that worked, to copy for the next video. Start with
 `briefs/ball-comparison-rock-vs-evo.md`: files, concept, format, a beat table (visual + voiceover),
-edit rules and a DON'T list.
+edit rules and a DON'T list. For an unscripted take with no separate voiceover (talking through items, a ranking),
+use `briefs/wnba-cards-ranking.md`.
 
 ## Lessons learned (read before editing a new video)
 **Footage**
-- Front-camera clips are **mirrored**. Flip them (`hflip`) and check that brand text on the ball/shirt reads
-  correctly. Upside-down text is not mirroring; mirroring applies to the whole clip at once.
+- Front-camera clips are **often mirrored, not always**. Check text on the ball/shirt/card first; flip (`hflip`) only
+  if it reads backwards (the WNBA cards clip was fine). Upside-down text is not mirroring; mirroring applies to the whole clip at once.
 - A **3:4 photo in a 9:16 frame** crops anything wide (two balls side by side). Show the photo full-width with a
   blurred, darkened copy filling above and below, so push-ins keep both subjects in frame.
 - Phone clips are often 4K / 60fps HEVC: plenty of room to punch in 1.2-1.4x on the action.
@@ -69,11 +81,26 @@ edit rules and a DON'T list.
   breath at the cut and re-check that spot with Whisper before rendering.
 - Slow a close-up slightly (0.8x on 60fps footage looks smooth) rather than repeating footage to fill a line.
 
+**Unscripted talking-head takes** (`briefs/wnba-cards-ranking.md`)
+- Most of a casual take is silence and fumbling: 88s with 127 words became 38s. Keep ~0.5s of each thing being
+  shown (the reaction comes a beat after the name), and alternate a slight punch-in (1.0x / 1.08x) at every cut.
+- A vague spoken payoff ("one… two… she's last") needs on-screen labels and an end card, or the hook doesn't pay off.
+- Check that the footage matches each line: put other footage under the audio when the hand holds the wrong item.
+- Names trip Whisper up. Re-run it on short chunks with the names as an `initial_prompt` to find out what was said.
+- Count the items from the footage before writing a title ("5 cards" was 6).
+- Prefer cutting a weak beat over speeding the whole video up: 1.3x makes speech rushed and hand movement frantic.
+
+**Rendering**
+- Many trims of a 60fps HEVC clip in one ffmpeg filter graph runs out of memory. Render each segment with `-ss`,
+  then join them with the concat demuxer.
+- Each segment rounds up to a whole frame, so after 20+ cuts the video drifts ~0.3s from the planned times. Time
+  captions from the real segment lengths (ffprobe each one).
+
 **Captions and text**
 - Captions go where nothing important is: check frames for every shot, not just one. When the subject moves
   into the caption band (ball lifted toward the lens), move captions for that time window (`avoid` in config).
 - TikTok covers roughly the top 10% (tabs) and bottom 22% (username, description). Hook text goes high
-  (~0.15-0.30 of the height), on screen for 2.5-3s.
+  (~0.15-0.30 of the height), on screen for 2.5-3s. If the face fills that area, put it over the chest (~0.5).
 - Keep a CTA on one line (`keep_together`); overlong captions shrink to fit.
 
 **Captions over screenshots**
@@ -83,6 +110,8 @@ edit rules and a DON'T list.
 
 **Content**
 - Check numbers, prices, results and player/team facts before they go on screen; a wrong stat takes over the comments.
+  "Last season" means the latest finished season, not the season printed on a card; check the player's current team too.
+- Use the same comment question in the end card and the post description, so the comments don't split.
 - Sports picks: say the real date the picks were made. An unplayed game in the screenshot is the proof.
 - Write the voiceover around one pattern ("every miss = me doubting them"), not a list of every game.
 - Honest > hype: no fake reactions, no effects that undercut what you're saying.
