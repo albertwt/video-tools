@@ -44,6 +44,13 @@ Box coordinates, camera moves and timings are hard-coded for that screenshot and
 Order: `transcribe.py` on the raw take → pick segments in `cut.py` → `cut.py` → `words.py` → `caption.py` → `finish.py`.
 Segment times, caption phrases, hook and ranking are hard-coded for that take.
 
+## Story reels (my own footage + a news moment)
+`story-reels/bones-hyland.py` is the script behind the Bones Hyland comeback video (`briefs/bones-hyland-comeback.md`):
+my 2024 pro-am footage, my talking head and a game-winner clip, timed to a voiceover, with captions and text cards.
+Run: `python3 story-reels/bones-hyland.py <workdir>` (inputs listed at the top of the script). It fits each piece of
+footage (slow-mo, punch-in, blurred fill) to a section of the voiceover, ducks the clip's broadcast call under the
+voice, then captions and adds the cards. Section times, source times and text are hard-coded for that video.
+
 ## Game clips (reference scripts, not a skill yet)
 `game-clips/` holds the ffmpeg + Python scripts behind two finished reels:
 - `big-miss.py`: punch-in, captions, half-speed replay with a freeze on the miss, comment CTA
@@ -90,11 +97,27 @@ use `briefs/wnba-cards-ranking.md`.
 - Count the items from the footage before writing a title ("5 cards" was 6).
 - Prefer cutting a weak beat over speeding the whole video up: 1.3x makes speech rushed and hand movement frantic.
 
+**Story reels: own footage + a news clip** (`briefs/bones-hyland-comeback.md`)
+- Lead with the footage only you have; the viral highlight goes later as the payoff (everyone already posted it).
+- Ask which person in your footage is the player before building around a wide shot.
+- Footage with a face box (picture-in-picture) shows the wrong lip movements under an edited voiceover: crop above it
+  onto a full-width panel over a blurred copy of the same footage.
+- A fact the voiceover gets wrong or leaves out goes on screen as a text card ("FEB 2025: TRADED, THEN CUT"); cut the wrong phrase.
+- A clip's broadcast call is great payoff audio: duck it (~15%) under the voice, then bring it up (~+8 dB) for the make.
+- Don't crop out another creator's watermark; credit them, or use the league/team's own post.
+
+**Audio**
+- Echo comes from the room; fixing it afterwards only goes so far. An ffmpeg chain (highpass, -3 to -4 dB at 300 Hz,
+  `afftdn`, soft `agate`, compressor, `loudnorm`) cuts the tails between words by 8-10 dB. WPE dereverb did nothing on a
+  single phone mic, and PyTorch models can't install here. Record somewhere soft, on camera, phone close.
+- A voiceover re-recorded over the finished draft is already on the final timeline: fit the footage to its word times.
+
 **Rendering**
 - Many trims of a 60fps HEVC clip in one ffmpeg filter graph runs out of memory. Render each segment with `-ss`,
   then join them with the concat demuxer.
 - Each segment rounds up to a whole frame, so after 20+ cuts the video drifts ~0.3s from the planned times. Time
   captions from the real segment lengths (ffprobe each one).
+  Even a few parts drift enough (0.07s) to leak a caption or label onto the next shot's first frames.
 
 **Captions and text**
 - Captions go where nothing important is: check frames for every shot, not just one. When the subject moves
