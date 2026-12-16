@@ -23,8 +23,11 @@ footage and a short brief, and Claude cuts, captions and finishes the video.
 (their timings are hard-coded), so for each new video Claude adapts the closest one. Posting isn't automated.
 
 ## Example
-<!-- Before/after: add a screenshot or clip here -->
-*Before/after example coming soon.*
+<a href="https://www.instagram.com/reel/Dgk96-JTtLu/"><img src="examples/bones-thumb.jpg" width="250" alt="Bones Hyland comeback reel"></a>
+
+A 16-second story reel: my 2024 pro-am footage of Bones Hyland, then his game-winner two years later.
+Cut, captioned and mixed with this workflow ([brief](briefs/bones-hyland-comeback.md)).
+[Watch on Instagram](https://www.instagram.com/reel/Dgk96-JTtLu/)
 
 ## Setup
 Needs [Claude Code](https://claude.com/claude-code), Python 3.10+ and ffmpeg.
