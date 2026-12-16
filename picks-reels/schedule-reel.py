@@ -8,7 +8,7 @@ Everything specific to that video is in the CONFIG sections below, in screenshot
 W_MARKS (red W picks to recolor green), KEYS (camera), BADGES, RING, CARDS, DUR.
 For a new screenshot: find box coordinates on the image, re-time KEYS/BADGES to the voiceover's
 word timings (transcribe.py), render --frames, look, then render the video.
-Word captions are added afterwards with the caption skill's caption.py (see README)."""
+Word captions are added afterwards with the caption skill's caption.py (see PLAYBOOK.md)."""
 import sys, math, subprocess, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
