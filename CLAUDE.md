@@ -1,6 +1,6 @@
 # video-tools: how to handle a new request
 
-Read the README below first: its **Lessons learned** apply to every video.
+Read the playbook below first: its **Lessons learned** apply to every video. (`README.md` is the public overview.)
 
 ## What the user will say, and what to do
 | They say | Do |
@@ -23,6 +23,6 @@ Read the README below first: its **Lessons learned** apply to every video.
 - Sessions are temporary. Send every finished render to the user with SendUserFile; don't leave it only on disk.
 - Never commit videos or audio to this repo.
 - After a video that worked, offer to save its brief to `briefs/` with a "How it actually went" section,
-  and add new lessons to the README.
+  and add new lessons to `PLAYBOOK.md`.
 
-@README.md
+@PLAYBOOK.md
