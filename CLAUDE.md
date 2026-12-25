@@ -10,6 +10,7 @@ Read the playbook below first: its **Lessons learned** apply to every video. (`R
 | "new video" with no brief | Ask for one, pointing to `briefs/_TEMPLATE.md`. Don't guess the concept. |
 | a game clip, no voiceover | Start from the closest script in `game-clips/`. |
 | a then-vs-now story: my old footage + a news clip + voiceover | Start from `story-reels/` and `briefs/bones-hyland-comeback.md`. Check every fact first. |
+| an app or product review from a screen recording | Start from `briefs/hoopy-app-review.md`. Check every claim against the recording first. |
 | a picks/predictions update from a screenshot | Start from `picks-reels/` and `briefs/grizzlies-picks-4-3.md`. Check every result online first. |
 
 ## Getting files in

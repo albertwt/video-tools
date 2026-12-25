@@ -105,7 +105,16 @@ use `briefs/wnba-cards-ranking.md`.
 - A clip's broadcast call is great payoff audio: duck it (~15%) under the voice, then bring it up (~+8 dB) for the make.
 - Don't crop out another creator's watermark; credit them, or use the league/team's own post.
 
+**App reviews from a screen recording** (`briefs/hoopy-app-review.md`)
+- Check every claim in the brief against what the app's own screen shows, before editing. "It tracked nothing" was
+  wrong on screen, and the true version was funnier.
+- Ask what happened in the recording: the best joke may not be in the brief.
+- App buttons sit under the IG/TikTok caption: shift the picture up so the taps stay visible.
+- Text-only pacing: ~2.5s per two-line card, one idea per card. ~65-70 words fits in ~21s.
+- Free product: say so on screen, and give the date it was tested.
+
 **Audio**
+- If a background sound is the joke, turn the clip's sound down ~20 dB everywhere except under that line.
 - Echo comes from the room; fixing it afterwards only goes so far. An ffmpeg chain (highpass, -3 to -4 dB at 300 Hz,
   `afftdn`, soft `agate`, compressor, `loudnorm`) cuts the tails between words by 8-10 dB. WPE dereverb did nothing on a
   single phone mic, and PyTorch models can't install here. Record somewhere soft, on camera, phone close.
